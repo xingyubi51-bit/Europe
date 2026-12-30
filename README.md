@@ -20,14 +20,14 @@
 
 ## 画风工具包（给另一个 AI 出图 / 做视频用）
 
-[`style-kit/medieval-figures/`](style-kit/medieval-figures/) 是从 Lemo-Opuscar 的彩色玻璃窗风格里只抽出「中世纪小人画法」后整理出的工具包：保留修长比例、深棕粗轮廓、平涂宝石色、棕色细线衣褶与锁甲、杏仁眼和四套表情；去掉玻璃、花窗、铅条、窗框、背光、光斑与光束。
+[`style-kit/medieval-figures/`](style-kit/medieval-figures/) 是从 Lemo-Opuscar 的彩色玻璃窗风格里只抽出「中世纪小人画法」后整理出的工具包：保留修长比例、深棕粗轮廓、平涂宝石色、棕色细线衣褶与锁甲、杏仁眼和四套表情；**人物和背景都用同一套哑光蛋彩画法精细描绘**。不要的是“整幅画变成彩色玻璃花窗 / 铅条拼板 / 镜中画”以及逆光、发光、光斑、光束等玻璃光效；普通房间里的木框玻璃窗、桌上玻璃杯等场景道具是允许的，按哑光平涂道具来画即可。
 
 - 入口说明：[`style-kit/medieval-figures/README.md`](style-kit/medieval-figures/README.md)
 - 风格规范：[`STYLE.md`](style-kit/medieval-figures/STYLE.md)；生图 / 图生视频提示词：[`PROMPTS.md`](style-kit/medieval-figures/PROMPTS.md)
-- 参考图：[`references/expected-model-sheet.jpg`](style-kit/medieval-figures/references/expected-model-sheet.jpg)（目标效果）与 [`references/REFERENCE-NOTES.md`](style-kit/medieval-figures/references/REFERENCE-NOTES.md)（哪些原图元素要忽略）
+- 参考图：[`references/expected-model-sheet.jpg`](style-kit/medieval-figures/references/expected-model-sheet.jpg)（人物画法目标）、[`references/expected-room-scene.jpg`](style-kit/medieval-figures/references/expected-room-scene.jpg)（精细室内背景与普通玻璃道具示例）与 [`references/REFERENCE-NOTES.md`](style-kit/medieval-figures/references/REFERENCE-NOTES.md)（每张图看什么、忽略什么）
 - 可直接运行的 Canvas2D 样张与骨架：[`starter/`](style-kit/medieval-figures/starter/)；精简出片运行时：[`lemo-library/`](style-kit/medieval-figures/lemo-library/)
 
-**给另一个 AI 的启动语**：请先读 `style-kit/medieval-figures/STYLE.md` 和 `PROMPTS.md`，再看 `references/expected-model-sheet.jpg` 和 `references/REFERENCE-NOTES.md`。只保留中世纪小人画法，不要任何玻璃、花窗、铅条、窗框、背光、光束、光斑、发光或明暗变化；然后按指定选题出图或出片。
+**给另一个 AI 的启动语**：请先读 `style-kit/medieval-figures/STYLE.md` 和 `PROMPTS.md`，再看 `references/expected-model-sheet.jpg`（人物）、`references/expected-room-scene.jpg`（背景精细度与普通玻璃道具）和 `references/REFERENCE-NOTES.md`。保留中世纪小人画法；不要把整幅画做成彩色玻璃花窗、铅条拼板、镜中画或整面玻璃材质，不要逆光、发光、光束、光斑、明暗扫动；但人物可以正常在房间/城堡/街道/野外活动，屋里画普通木框玻璃窗、桌上画玻璃杯等普通道具是可以的。**背景必须和人物一样精细完整**：墙面、木梁、地板、护墙板、窗帘、挂毯、地毯、家具、架子、桌布餐具和小道具都要用同一套画法层层画出，不要只精画人物而把背景留成空白墙或模糊色块。然后按指定选题出图或出片。
 
 ## 仓库结构
 
@@ -43,6 +43,7 @@ Europe/
 │   ├── 低地与勃艮第/             # 8 张
 │   └── 不列颠与北欧/             # 6 张
 ├── scripts/                     # 扩写后的逐字稿（001_名称.md，按需生成）
+├── videos/                      # 已制作的配音/字幕等成片素材（按编号归档）
 ├── templates/
 │   └── 扩写模板.md               # 单集逐字稿结构与写作提示
 ├── docs/

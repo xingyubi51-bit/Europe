@@ -16,21 +16,23 @@ A custom style derived from Lemo-Opuscar's `stained-glass` (commit `439b98a`, 20
 
 | Element | Stained Glass | Medieval Figures |
 |---|---|---|
-| Medium | translucent coloured glass in lead cames | opaque matte tempera / gouache on warm vellum or gessoed panel |
+| Medium | translucent coloured glass in lead cames | opaque matte tempera / gouache on warm vellum, gessoed panel, or a normal painted scene |
 | Contour | near-black lead came, planar network, grey flange, solder blobs | warm dark-umber painted contour (`#2a1910`) around each figure part; no metal |
 | Fill | glass body texture, streaks, edge aging, bubbles, specular glints | flat opaque pigment with slight hand-mixed variation (±5–8 %) |
 | Highlights | scraped-through highlights from the mat | thin opaque lighter-tint strokes painted beside folds |
-| Ground | dark stone hall, window, tracery, iron bars; or leaded quarry lattice | flat warm parchment `#e7d3af` (or one flat matte colour field / hand-painted diaper), no lattice or architecture frame |
-| Light | backlight as clock; lit/unlit panes; tone mapping; bloom; shafts; colour patches on floor; cast light | **none** — evenly lit scanned-page presentation; only painted brown shading |
+| Picture structure | the whole picture is a wall of leaded stained-glass panes | a normal painting: figures in a room, hall, street, field or on a plain ground. No window/mirror framing of the whole image, no lead grid across the canvas |
+| Ground / background | dark stone hall with tracery and iron bars; or leaded quarry lattice | plain warm parchment (`#e7d3af`) only for cards/model sheets; **narrative scenes use a fully painted, detailed medieval environment** — masonry, timber beams, plank floor, wainscot, curtains, tapestry, rug, shelves, tableware, furniture and props, all in matte tempera with umber contour and brown grisaille, one value-step quieter than the figures. Ordinary window/goblet/glass props are allowed when the scene calls for them |
+| Background density | every inch of the picture is glass texture, lead lattice and light | structured, layered detail across the whole setting (architecture → furnishings → furniture → tableware → small props); no blank walls, single colour blocks or blurred backdrops in story scenes; background still lower-contrast than figures |
+| Light | backlight as clock; lit/unlit panes; tone mapping; bloom; shafts; colour patches on floor; cast light | no transmitted-light show, no day-to-night light sweep, no bloom/shafts/colour patches; simple matte painted shading and simple ground marks are fine |
 | Motion | cracked and re-leaded glass, light-swept reveals | rigid painted cut-out pose swaps, page-like wipes, no morphing, no glow |
 | Sound | organ, bells, glass tinkles, cathedral reverb | secular medieval instruments (recorder, harp, lute, psaltery, hurdy-gurdy, tabor), dry small-room mix |
-| Engine | WebGL2 glass compositor + window/light scene | Canvas 2D matte `Pass` (`starter/medieval-core.js`); original window/glass scene code not used |
+| Engine | WebGL2 glass compositor + window/light scene | Canvas 2D matte `Pass` (`starter/medieval-core.js`) for figures, props, rooms and ordinary glass objects; original glass compositor/light scene code not used |
 
 ## Removed entirely
 
 - `comp.js` glass surface/transmittance/lighting compositor and all WebGL glass shading.
-- `window.js`, window frames, lancets, rose window, stone wall, iron saddle bars, tracery.
-- Luminous effects: backlight, transmitted glow, bloom, light shafts, dust motes, floor projection, bright/dark day cycle.
+- The "whole picture is a leaded stained-glass window" device: window-as-frame composition, `window.js` tracery/lancet/rose gallery, stone-hall light diorama, iron saddle bars across the picture.
+- Luminous effects: backlight, transmitted glow, bloom, light shafts, dust motes, floor colour projection, bright/dark day cycle.
 - Lead network as material (grey flange/highlight, solder, planar lattice), glass streaks/bubbles/edge aging, leaded lozenge quarry background.
 - Story, characters, shots, music, voices and sound of the original demo film. Only the reusable drawing helpers and rig geometry are retained (MIT code; see credits).
 
@@ -41,7 +43,9 @@ A custom style derived from Lemo-Opuscar's `stained-glass` (commit `439b98a`, 20
   - Added warm umber `CONTOUR`, opaque fill variation, and painting of `o.paint` directly on the single Canvas 2D context.
   - `solder()` is a small dark umber dot, not a metallic solder blob.
 - `knight.js`, `dragon.js`: verbatim geometry and FK code from the original demo except the import path now points to `medieval-core.js`.
-- `main.js`: new model-sheet layout on warm parchment. It is a technical style sample, not a copy of the original film's compositions.
+- `room.js`: new detailed sample interior painted in the matte tempera language — stone-block back wall, timber ceiling, perspective plank floor, wainscot, patterned rug, ordinary wooden-framed window with flat panes and red curtains, millefleurs tapestry, heraldic wall shield, dresser shelves with crockery/bottles, table with cloth/jug/glass goblet/bread/cheese/apples/unlit candlestick, barrel, bread basket, carved oak cupboard and two figures. It is the background-detail benchmark and proves ordinary glass props are allowed inside the room.
+- `main.js`: model sheet layout on warm parchment, plus the detailed painted room scene (`?view=room`). Both are technical style samples, not copies of the original film's compositions. The room sample demonstrates that ordinary glass objects inside a scene are allowed — what is banned is the whole image being a glass window/mirror panel — and that backgrounds must be painted in full detail, not left blank.
+- `references/expected-room-scene.jpg`: locally rendered still of the `room.js` sample (1920×1080) used as the background-detail / ordinary-glass-prop reference.
 
 ## Attribution & licences
 

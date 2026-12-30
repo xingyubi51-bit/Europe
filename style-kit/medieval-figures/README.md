@@ -1,6 +1,10 @@
 # Medieval Figures · 中世纪人物画风格工具包
 
-从 [lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) 的 `stained-glass`（彩色玻璃窗）风格里，**只抽取“中世纪小人”的人物画法**，改成不透明哑光蛋彩画：保留修长比例、粗深色轮廓、平涂宝石色、棕色细线衣褶、锁子甲小圆弧、杏仁眼和四套可替换表情；**彻底去掉彩色玻璃、花窗、铅条网格、教堂暗厅、逆光、光斑、光束、明暗变化**。
+从 [lemomo-ai/lemo-opuscar](https://github.com/lemomo-ai/lemo-opuscar) 的 `stained-glass`（彩色玻璃窗）风格里，**只抽取“中世纪小人”的人物画法**，改成普通的不透明哑光蛋彩插画：保留修长比例、粗深色轮廓、平涂宝石色、棕色细线衣褶、锁子甲小圆弧、杏仁眼和四套可替换表情。
+
+**不禁止普通场景和有玻璃物件的房间**：不要的是“整幅画都做成彩色玻璃花窗 / 铅条拼板 / 镜子里的画”这种样式，以及逆光、发光、光斑、光束、明暗扫动这些玻璃光效。人物可以正常待在一间屋子、城堡、街道或野外；房间里画一扇普通玻璃窗、桌上画一只玻璃杯，都可以，只要它们只是用同一种哑光蛋彩画法画出来的普通道具。
+
+**背景也要精细，不是只精画人物**：正式叙事画面必须把整间屋子或整片环境画完整、画细——墙面石缝、木梁、地板木纹、护墙板、窗帘褶皱、挂毯纹样、地毯边饰、家具、架子上的瓶罐、桌上的陶壶面包奶酪、木桶篮子等，都用同一套哑光蛋彩、深棕轮廓和棕色细线逐层画出来；背景颜色略灰、略低对比，细节丰富但不抢人物。纯羊皮纸留白只用于人物设定页、单人肖像或纹章章节卡，不能拿来做故事场景的懒人背景。
 
 目标：让另一个 AI 看完这份资料，就能直接按统一画风生成插图、角色设定或视频画面。
 
@@ -10,8 +14,9 @@
 
 | 图 | 用途 |
 | --- | --- |
-| `references/expected-model-sheet.jpg` | **目标效果样张**：羊皮纸底、6 个姿势、4 个表情、配色板。直接拿它当风格参考。 |
-| `references/original-knight-detail.jpg` | 原版人物细节参考。**只看骑士的画法**：锁甲、大手掌、轮廓、脸、衣褶；不要学画面里的铁条、铅条、玻璃纹理和亮光。 |
+| `references/expected-model-sheet.jpg` | **人物画法目标样张**：羊皮纸底、6 个姿势、4 个表情、配色板。主要参考人物的画法；羊皮纸底只是设定页的底板，正式画面可以放到房间/街道/野外。 |
+| `references/expected-room-scene.jpg` | **精细室内场景示例**：两个中世纪人物在石木结构屋子里，整间房画满细节——石砌墙面与灰缝、粗木天花梁、透视木地板、护墙板、编织地毯、带花纹挂毯、摆满瓶罐盘子的木架、铺桌布的餐桌（陶壶、玻璃杯、面包、奶酪、苹果）、木桶、面包篮、橡木柜、窗帘和普通木框玻璃窗。用来对照“背景要多细、房间里的普通窗户/杯子怎么画”，整幅画仍是普通哑光蛋彩插画，不是把整张画做成花窗。 |
+| `references/original-knight-detail.jpg` | 原版人物细节参考。**只看骑士的画法**：锁甲、大手掌、轮廓、脸、衣褶；不要学画面里的整幅花窗结构、铁条、铅条玻璃纹理和亮光。 |
 
 另外两张 `original-stained-glass-styleframe.jpg` / `original-stained-glass-poster.jpg` 是原玻璃窗风格存档，`references/REFERENCE-NOTES.md` 里明确写了哪些要忽略。
 
@@ -19,7 +24,7 @@
 
 ## 给另一个 AI 的一键启动语（可直接复制）
 
-> 请先读 `style-kit/medieval-figures/STYLE.md` 和 `PROMPTS.md`，再看 `references/expected-model-sheet.jpg`（目标画风）和 `references/REFERENCE-NOTES.md`（哪些不能学）。只保留其中世纪欧洲小人画法（修长7.5头身、大手小脚、深棕粗轮廓、平涂哑光宝石色、棕色细线衣褶/锁甲、杏仁眼重上睑、四套表情），**不要任何玻璃、花窗、铅条、窗框、背光、光束、光斑、发光、明暗变化**。然后按下面的选题出图 / 出片：……
+> 请先读 `style-kit/medieval-figures/STYLE.md` 和 `PROMPTS.md`，再看 `references/expected-model-sheet.jpg`（人物画法）、`references/expected-room-scene.jpg`（精细室内背景与普通玻璃道具示例）和 `references/REFERENCE-NOTES.md`。只保留其中世纪欧洲小人画法（修长7.5头身、大手小脚、深棕粗轮廓、平涂哑光宝石色、棕色细线衣褶/锁甲、杏仁眼重上睑、四套表情）。**不要**把整幅画做成彩色玻璃花窗、铅条拼板、镜中画或整面玻璃材质，也**不要**逆光、发光、光束、光斑、明暗扫动；但人物可以正常在房间/城堡/街道/野外活动，屋里画普通木框玻璃窗、桌上画玻璃杯等普通道具是可以的，按同样的哑光蛋彩平涂画成道具即可。**背景必须和人物一样精细完整**：墙面石缝、木梁、地板、护墙板、窗帘、挂毯、地毯、家具、架子、桌布餐具、小道具都要用同一套画法层层画出，不要只精画人物而把背景留成空白墙或模糊色块；背景整体比人物略灰、略低对比，不抢主体。然后按下面的选题出图 / 出片：……
 
 ---
 
@@ -33,14 +38,16 @@ style-kit/medieval-figures/
 ├── PROMPTS.md                ← 可直接粘贴的中英文生图提示词 + 负面词 + 图生视频提示词
 ├── style.json                ← 风格元数据（based_on: stained-glass）
 ├── references/
-│   ├── expected-model-sheet.jpg              ← 本地新渲染的目标样张
+│   ├── expected-model-sheet.jpg              ← 本地新渲染的人物设定页样张
+│   ├── expected-room-scene.jpg               ← 本地新渲染的精细室内场景样张
 │   ├── original-knight-detail.jpg            ← 原版骑士特写（只学画法）
 │   ├── original-stained-glass-styleframe.jpg ← 原版花窗剧照（仅存档）
 │   ├── original-stained-glass-poster.jpg     ← 原版暗厅+花窗海报（反面提醒：不要学）
 │   └── REFERENCE-NOTES.md                    ← 每张图看什么、忽略什么
-├── starter/                  ← 可直接运行的 Canvas2D 哑光渲染 starter（模型样张）
+├── starter/                  ← 可直接运行的 Canvas2D 哑光渲染 starter（模型设定页 + 精细室内场景）
 │   ├── index.html
-│   ├── main.js               ← 6 姿势 + 4 表情 + 色板；可照抄成自己的画面
+│   ├── main.js               ← 默认渲染 6 姿势 + 4 表情 + 色板；加 ?view=room 渲染精细室内场景
+│   ├── room.js               ← 精细中世纪室内场景：石墙/木梁/地板/地毯/挂毯/窗帘/窗户/壁架/餐桌/木桶/柜子
 │   ├── medieval-core.js      ← 哑光蛋彩 Pass（从 glass.js 改造）
 │   ├── knight.js / dragon.js ← 原版刚性纸偶骨架（只换了 import）
 │   └── CREDITS.md
@@ -55,17 +62,19 @@ style-kit/medieval-figures/
 ### 用法 A：直接生图（最简单，推荐先试）
 
 1. 读 `STYLE.md` + `PROMPTS.md`。
-2. 把 `references/expected-model-sheet.jpg` 作为风格参考图传给生图模型（有图生图 / reference 能力时）。
-3. 用 `PROMPTS.md` 第 1 节（英文）或第 2 节（中文）模板，把 `{{人物、动作、情绪}}` 和 `{{背景}}` 换掉。
-4. 把第 3 节的负面词整段带上（尤其在参考图里带了原版花窗图时）。
+2. 把 `references/expected-model-sheet.jpg` 作为**人物画法**参考图传给生图模型（有图生图 / reference 能力时）；需要室内场景感觉时可同时看 `expected-room-scene.jpg`。
+3. 用 `PROMPTS.md` 第 1 节（英文）或第 2 节（中文）模板，把 `{{人物、动作、情绪}}` 和 `{{场景}}` 换掉。故事场景要写成一间/一片**细节完整**的中世纪环境（建筑、墙面地面、家具、软装、餐具、小道具都点到），并把模板里的“背景（必须精细完整）”整段保留；如果要画普通窗户/杯子，直接在场景里写清楚。只有人物设定页、单人肖像或纹章卡才用纯羊皮纸底。
+4. 把第 3 节的负面词整段带上；**如果场景里确实需要普通窗户或玻璃杯**，改用“室内场景版”负面词（避免把 `window/glass` 这种单独词放进负面词，把正常道具也删掉）。
 5. 按 `PROMPTS.md` 第 7 节和 `STYLE.md` 第 9 节验收：
-   - 无玻璃/花窗/铅条/窗框
-   - 无逆光/发光/光晕/光束/地面光斑/玻璃透视
+   - 整幅画不是彩色玻璃花窗/铅条拼板/镜中画；没有铅条网格铺满画面、没有整面玻璃材质或透光画法
+   - 无逆光/发光/光晕/光束/地面彩色光斑/一天到晚上下扫的光线变化
+   - 允许房间里出现普通玻璃窗、玻璃杯等道具：只要它是同画法的哑光平涂道具，不是整幅画的载体
    - 平涂哑光宝石色块 + 深棕粗轮廓 + 棕色细线衣褶与锁甲
+   - **背景精细完整**：墙面/地板/梁柱/护墙板/窗帘/挂毯/地毯/家具/架子/桌上器物/小道具都用同一套画法画出，不是空白墙、纯色块或虚化背景；背景比人物略灰、不抢人物
    - 修长比例、大手、杏仁眼、重上眼睑、小嘴；不是日系大眼或写实 3D
 6. 多做两个候选，择优；同一角色连续画面复用第一张通过验收的图作为角色参考。
 
-**分镜批次建议**：先出 1 张单人站姿测试风格 → 通过后再出 6–8 个关键动作/表情 → 同一角色保持背景为纯羊皮纸色方便后期抠像/叠层。
+**分镜批次建议**：先出 1 张单人站姿测试人物画法 → 通过后再出 6–8 个关键动作/表情 → 需要抠像叠层时才让背景留纯羊皮纸色；正常叙事镜头直接画成细节完整的房间/街道/野外场景，并保持同一场景的家具、配色和细节连续。
 
 ### 用法 B：用代码稳定出图 / 出视频（Lemo-Opuscar 精简运行时）
 
@@ -80,9 +89,12 @@ npm install
 # 否则用：
 node node_modules/playwright-core/cli.js install chromium-headless-shell
 
-# 渲染样张：
+# 渲染样张（人物设定页）：
 node core/render/still.mjs styles/medieval-figures/demo 0
 # 默认输出 styles/medieval-figures/demo/stills/t_0.jpg
+
+# 渲染室内场景示例（精细石木房间：两个人物 + 普通木框玻璃窗 + 满屋家具器物）：
+node core/render/still.mjs styles/medieval-figures/demo 0 --q "view=room" --out styles/medieval-figures/demo/stills-room --prefix room_
 
 # 渲染成短视频（静态样张 3 秒）：
 node core/render/video.mjs styles/medieval-figures/demo --fps 24 --workers 2
@@ -95,7 +107,7 @@ node core/render/video.mjs styles/medieval-figures/demo --fps 24 --workers 2
 - 人物用 `drawKnight(P, base, pose, options)`；`pose` 来自 `knight.js` 的 `POSE`（`stand / walkA / walkB / guard / strike / blow / kneel / raise`），通过 `{ ...POSE.walkA, face:'fierce', ... }` 改表情和局部角度。新角色可以照 `knight.js` 的结构另写：用 `smooth()` 画各部件剪影，`P.piece(path, COL.xxx, { paint: g => ... })` 里用 `brush / line / folds / mail` 画棕色细线。
 - 表情只做整块替换（`face: 'resolute' | 'fierce' | 'wonder' | 'gentle'`），不要做五官形变。
 - 动画：保持 8–12fps 的“换姿势”节奏，不要把肢体做平滑补间；镜头可 24fps 慢推/慢横移。
-- 需要更完整的出片流程（音乐、录音、字幕、合成）时，按 `lemo-library/AGENTS.md`、`DIRECTOR.md`、`TECHNIQUE.md`、`core/README.md` 操作；但**只使用 `medieval-figures` 风格，不要照搬 `stained-glass` 的窗、玻璃合成器和光照场景**。
+- 需要更完整的出片流程（音乐、录音、字幕、合成）时，按 `lemo-library/AGENTS.md`、`DIRECTOR.md`、`TECHNIQUE.md`、`core/README.md` 操作；但**只使用 `medieval-figures` 风格，不要照搬 `stained-glass` 的“整幅画就是花窗+光照场景”的做法**。房间、家具、普通窗户/杯子都可以画，用 `medieval-core.js` 里同一套 `Pass` 平涂+深棕轮廓即可。
 
 ---
 
@@ -106,13 +118,14 @@ node core/render/video.mjs styles/medieval-figures/demo --fps 24 --workers 2
 - 每个色块：不透明平涂宝石色 → 棕色细线衣褶/排线/锁甲小圆弧/点染 → 深棕粗轮廓线（圆转连接，手绘感）。
 - 脸：杏仁眼、重上眼线、大黑瞳孔、眉线连鼻梁、小嘴、淡腮线和下颌线；四套表情：`resolute` 坚毅 / `fierce` 凶悍 / `wonder` 惊奇 / `gentle` 温和。
 - 主色：`cobalt #1d3a9c`、`ruby #a8101c`、`gold #dc9a22`、`green #2f7f36`、`purple #632a63`、`olive #6b7a22`、`flesh #d2a288`、`white #cfdac6`、`steel #a9b7b2`、`sky #7fa2cf`、`brown #7a4e24`、`amber #ff9a2a`。
-- 背景默认：暖羊皮纸 `#e7d3af`，平涂、均匀受光、可有很淡的纸纤维/斑点。
+- 背景默认：人物设定页可用暖羊皮纸 `#e7d3af` 平涂；**正式叙事画面必须画成细节完整的中世纪房间、城堡、街道或野外**——墙面石缝、木梁、地板、护墙板、窗帘、挂毯、地毯、家具、架子、桌布餐具、小道具都用同一种哑光蛋彩和深棕轮廓画细，背景整体比人物略灰、略低对比。`room.js` / `expected-room-scene.jpg` 就是精细度与分层标准。
 
 **必须去掉（出现即打回）**
-- 彩色玻璃材质、半透明、透光、玻璃气泡/条纹/反光、铅条网格、铅条金属亮边、焊点、玻璃碎裂纹。
-- 尖拱窗、圆花窗、窗框、石墙、铁栏杆、教堂暗厅。
-- 逆光、辉光/bloom、光晕、光束、灰尘光柱、地面彩色光斑投影、聚光灯、随时间变化的日光/火光、金属高光。
+- **整幅画做成彩色玻璃窗 / 铅条拼板 / 玻璃马赛克 / 镜中画**：铅条网格铺满画面、整面半透明玻璃材质、玻璃气泡/条纹/整图反光、铅条金属亮边、焊点、玻璃碎裂纹。
+- 用尖拱花窗/圆花窗/镜框当整幅画的边框；把人物和背景都塞进一个花窗里。（注意：普通房间里的木框玻璃窗、桌上玻璃杯是允许画的，只要它们是场景道具，不是整幅画的样式。）
+- 逆光、辉光/bloom、光晕、光束、灰尘光柱、地面彩色光斑投影、聚光灯、随时间扫动的日光/火光、金属高光。
 - 3D 透视、写实光影、柔滑渐变阴影、日系大眼、现代简笔卡通风、细黑矢量描边。
+- **背景偷懒**：故事场景只精画人物、背景留成空白墙、单一纯色块、模糊虚化或未完成的草图底；背景细节和人物一样必须画全画细（只是对比度略低）。
 - 动画里：平滑补间、五官融化变形、镜头旋转 3D、发光闪烁。
 
 ---

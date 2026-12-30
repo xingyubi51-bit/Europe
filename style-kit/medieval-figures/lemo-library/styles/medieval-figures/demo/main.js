@@ -2,6 +2,7 @@
 // Static page contract: window.READY, window.DUR, window.render(t) (t is ignored; the sheet is static).
 import { Pass, COL, CONTOUR, INK, smooth } from './medieval-core.js';
 import { drawKnight, POSE } from './knight.js';
+import { drawRoom } from './room.js';
 
 const W = 1920, H = 1080;
 const cv = document.getElementById('stage');
@@ -75,7 +76,7 @@ function drawModelSheet() {
 
   // ---------- header ----------
   text('MEDIEVAL FIGURES', 88, 109, { size: 46, weight: 700, spacing: '3px', color: '#35200f' });
-  text('MATTE TEMPERA  ·  DARK UMBER CONTOUR  ·  BROWN GRISAILLE  ·  NO GLASS / NO LIGHT', 91, 148, { size: 18, style: 'italic', spacing: '.8px', color: 'rgba(64,38,18,.78)' });
+  text('MATTE TEMPERA  ·  DARK UMBER CONTOUR  ·  BROWN GRISAILLE  ·  ORDINARY SCENES', 91, 148, { size: 18, style: 'italic', spacing: '.8px', color: 'rgba(64,38,18,.78)' });
   text('中世纪人物画 · 不透明蛋彩', 1826, 101, { size: 25, weight: 600, align: 'right', color: '#3c2514', font: '"Microsoft YaHei", "Noto Sans SC", sans-serif' });
   text('风格样张 · 1920 × 1080', 1826, 141, { size: 17, align: 'right', color: 'rgba(60,37,20,.72)', font: '"Microsoft YaHei", "Noto Sans SC", sans-serif' });
 
@@ -139,8 +140,15 @@ function drawModelSheet() {
 }
 
 window.DUR = 3;
-let READY = false;
+const VIEW = new URLSearchParams(location.search).get('view') || 'sheet';
 await document.fonts.ready;
-window.render = () => { drawModelSheet(); };
+window.render = () => {
+  if (VIEW === 'room') {
+    const P = new Pass(ctx);
+    drawRoom(ctx, P, W, H, drawKnight, POSE);
+  } else {
+    drawModelSheet();
+  }
+};
 window.render(0);
 window.READY = true;
