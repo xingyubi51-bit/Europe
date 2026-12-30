@@ -9,7 +9,7 @@ What is kept:
 - `tools/` — asset fetch and helper scripts.
 - `LICENSES/`, `LICENSE`, `REUSE.toml` — upstream licence records.
 - `styles/_template/`, `styles/stained-glass/` — original reference source for the knight/dragon rigs; do not copy its glass scene or light effects.
-- `styles/medieval-figures/` — **the style to use** (`STYLE.md`, `CHANGES.md`, `DEMO.md`, `style.json`, `demo/` model sheet + `?view=room` detailed room + `?view=world` banners/buildings/animals/commoners sheet).
+- `styles/medieval-figures/` — **the style to use** (`STYLE.md`, `CHANGES.md`, `DEMO.md`, `style.json`, `demo/` model sheet + `?view=room` detailed room + `?view=world` banners/buildings/animals/commoners sheet + `?view=props` throne/coffin/well/cart/stall/tree/haystack/crown sheet).
 - `AGENTS.md`, `DIRECTOR.md`, `TECHNIQUE.md`, `MY-STYLES.md`, `MAINTAINING.md` — upstream guides, with the style index trimmed to the two installed styles.
 - `styles/README.md` — short index for this trimmed copy.
 

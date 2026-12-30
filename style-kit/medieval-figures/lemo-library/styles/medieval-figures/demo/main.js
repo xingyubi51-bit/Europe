@@ -3,7 +3,7 @@
 import { Pass, COL, CONTOUR, INK, smooth } from './medieval-core.js';
 import { drawKnight, POSE } from './knight.js';
 import { drawRoom } from './room.js';
-import { drawBanner, drawBuilding, drawAnimal, drawCommoner } from './world.js';
+import { drawBanner, drawBuilding, drawAnimal, drawCommoner, drawThrone, drawCoffin, drawWell, drawCart, drawMarketStall, drawTree, drawHaystack, drawCrown } from './world.js';
 
 const W = 1920, H = 1080;
 const cv = document.getElementById('stage');
@@ -207,6 +207,37 @@ function drawWorldSheet() {
   });
 }
 
+function drawPropsSheet() {
+  paintPaper();
+  text('MEDIEVAL PROPS', 88, 109, { size: 46, weight: 700, spacing: '3px', color: '#35200f' });
+  text('MATTE TEMPERA  ·  DARK UMBER CONTOUR  ·  BROWN GRISAILLE  ·  SCENE PROPS', 91, 148, { size: 18, style: 'italic', spacing: '.8px', color: 'rgba(64,38,18,.78)' });
+  section('PROPS · 场景道具', 88, 190);
+
+  // upper row
+  drawThrone(ctx, 232, 548, 1.12, { seed: 1101 });
+  text('王座 · throne', 232, 596, { size: 15.5, style: 'italic', align: 'center', color: 'rgba(55,33,17,.84)' });
+  drawCoffin(ctx, 640, 548, 1.02, { seed: 1102 });
+  text('石棺（合盖）· coffin', 640, 596, { size: 15.5, style: 'italic', align: 'center', color: 'rgba(55,33,17,.84)' });
+  drawCoffin(ctx, 1000, 548, 0.72, { seed: 1103, lid: 'open' });
+  text('石棺（开盖）· open coffin', 1000, 596, { size: 15.5, style: 'italic', align: 'center', color: 'rgba(55,33,17,.84)' });
+  drawWell(ctx, 1350, 548, 0.96, { seed: 1104 });
+  text('水井 · well', 1350, 596, { size: 15.5, style: 'italic', align: 'center', color: 'rgba(55,33,17,.84)' });
+  drawCart(ctx, 1690, 548, 0.88, { seed: 1105, load: 'sacks' });
+  text('手推车 · cart', 1690, 596, { size: 15.5, style: 'italic', align: 'center', color: 'rgba(55,33,17,.84)' });
+
+  // lower row
+  drawMarketStall(ctx, 300, 1000, 0.92, { seed: 1201 });
+  text('集市摊 · market stall', 300, 1030, { size: 15.5, style: 'italic', align: 'center', color: 'rgba(55,33,17,.84)' });
+  drawTree(ctx, 790, 1000, 1.10, { seed: 1202, variant: 'oak' });
+  text('橡树 · oak', 790, 1030, { size: 15.5, style: 'italic', align: 'center', color: 'rgba(55,33,17,.84)' });
+  drawHaystack(ctx, 1130, 1000, 0.92, { seed: 1203 });
+  text('干草堆 · haystack', 1130, 1030, { size: 15.5, style: 'italic', align: 'center', color: 'rgba(55,33,17,.84)' });
+  drawCart(ctx, 1420, 1000, 0.74, { seed: 1204, load: 'hay' });
+  text('手推车（装草）· cart, hay', 1420, 1030, { size: 15.5, style: 'italic', align: 'center', color: 'rgba(55,33,17,.84)' });
+  drawCrown(ctx, 1735, 882, 82);
+  text('王冠 · crown', 1735, 1030, { size: 15.5, style: 'italic', align: 'center', color: 'rgba(55,33,17,.84)' });
+}
+
 window.DUR = 3;
 const VIEW = new URLSearchParams(location.search).get('view') || 'sheet';
 await document.fonts.ready;
@@ -216,6 +247,8 @@ window.render = () => {
     drawRoom(ctx, P, W, H, drawKnight, POSE);
   } else if (VIEW === 'world') {
     drawWorldSheet();
+  } else if (VIEW === 'props') {
+    drawPropsSheet();
   } else {
     drawModelSheet();
   }

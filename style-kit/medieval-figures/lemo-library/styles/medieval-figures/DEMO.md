@@ -1,6 +1,6 @@
 # Medieval Figures — Demo note
 
-This style folder ships a **model sheet**, a **detailed room-scene sample** and a **world-element sheet** (`demo/index.html`) rather than a narrative demo film. All are technical style samples rendered with the matte Canvas 2D engine (`demo/main.js`, `demo/room.js`, `demo/world.js`, `demo/medieval-core.js`) using the rigid cut-out knight rig (`demo/knight.js`) adapted from Lemo-Opuscar's Stained Glass demo.
+This style folder ships a **model sheet**, a **detailed room-scene sample**, a **world-element sheet** and a **scene-prop sheet** (`demo/index.html`) rather than a narrative demo film. All are technical style samples rendered with the matte Canvas 2D engine (`demo/main.js`, `demo/room.js`, `demo/world.js`, `demo/props.js`, `demo/medieval-core.js`) using the rigid cut-out knight rig (`demo/knight.js`) adapted from Lemo-Opuscar's Stained Glass demo.
 
 Read `STYLE.md` first. The model sheet demonstrates:
 
@@ -25,12 +25,23 @@ The world-element sheet (`?view=world`) demonstrates the reusable world kit (`de
 - 5 commoners — farmer, housewife, artisan, merchant and walking peasant, sharing the knights' 7.5-head skeleton, almond eyes and brown grisaille faces;
 - all painted in the same flat matte tempera, warm dark-umber contour and brown grisaille as the figures — no glass sheen, glow or 3D.
 
-Render all three views from the `lemo-library` root:
+The scene-prop sheet (`?view=props`) demonstrates the new prop kit (`demo/props.js`, re-exported by `demo/world.js`):
+
+- carved wooden throne on three stone steps with crimson runner, gold trim, tufted back cushion and spear finials;
+- closed stone coffin and open-lid coffin showing the dark painted interior;
+- stone-ringed village well with timber posts, crank, hanging bucket and red-tiled roof;
+- two-wheel handcart in sack-loaded and hay-loaded variants;
+- red-and-cream striped market stall with scalloped valance, wicker apple basket, cabbages, bread loaf and clay jug;
+- broad oak tree, tied haystack with leaning pitchfork and a standalone flat gold crown;
+- every prop uses the same flat matte tempera, warm umber contour and brown grisaille linework, with no glassy or glossy surfaces.
+
+Render all four views from the `lemo-library` root:
 
 ```bash
 node core/render/still.mjs styles/medieval-figures/demo 0
 node core/render/still.mjs styles/medieval-figures/demo 0 --q "view=room" --out styles/medieval-figures/demo/stills-room --prefix room_
 node core/render/still.mjs styles/medieval-figures/demo 0 --q "view=world" --out styles/medieval-figures/demo/stills-world --prefix world_
+node core/render/still.mjs styles/medieval-figures/demo 0 --q "view=props" --out styles/medieval-figures/demo/stills-props --prefix props_
 node core/render/video.mjs styles/medieval-figures/demo --fps 24 --workers 2
 ```
 

@@ -6,3 +6,4 @@ export { drawBanner, drawEmblem } from './banners.js';
 export { drawBuilding } from './buildings.js';
 export { drawAnimal } from './animals.js';
 export { drawCommoner, COMMONER_POSE, COMMONER_ROLES } from './commoners.js';
+export { drawThrone, drawCoffin, drawWell, drawCart, drawMarketStall, drawTree, drawHaystack, drawCrown } from './props.js';
