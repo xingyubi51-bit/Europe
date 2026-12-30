@@ -6,16 +6,19 @@
 
 **背景也要精细，不是只精画人物**：正式叙事画面必须把整间屋子或整片环境画完整、画细——墙面石缝、木梁、地板木纹、护墙板、窗帘褶皱、挂毯纹样、地毯边饰、家具、架子上的瓶罐、桌上的陶壶面包奶酪、木桶篮子等，都用同一套哑光蛋彩、深棕轮廓和棕色细线逐层画出来；背景颜色略灰、略低对比，细节丰富但不抢人物。纯羊皮纸留白只用于人物设定页、单人肖像或纹章章节卡，不能拿来做故事场景的懒人背景。
 
+**世界元素也已备齐并放进仓库（旗子 / 建筑 / 家禽家畜 / 平民）**：`starter/world.js` 统一导出 `drawBanner`（含 `drawEmblem`）、`drawBuilding`、`drawAnimal`、`drawCommoner`，样张见 `references/expected-world-props.jpg`。所有元素和人物共用同一套哑光蛋彩平涂、深棕粗轮廓（`#2a1910`）与棕色细线 grisaille：旗子是**哑光布面 + 木杆 + 流苏 + 平涂纹章**（不是玻璃、不是金属反光），建筑是木筋房 / 茅草农舍 / 石塔 / 城门 / 集市厅，动物是母鸡、绿头鸭、鹅、奶牛、绵羊、猪，平民是同一套 7.5 头身骨架的农夫 / 农妇 / 工匠 / 商人 / 步行平民。做扩写、写分镜或出图时，可直接取用这些模块，或把样张当作世界元素的画风参考。
+
 目标：让另一个 AI 看完这份资料，就能直接按统一画风生成插图、角色设定或视频画面。
 
 ---
 
-## 先看这两张图
+## 先看这三张图
 
 | 图 | 用途 |
 | --- | --- |
 | `references/expected-model-sheet.jpg` | **人物画法目标样张**：羊皮纸底、6 个姿势、4 个表情、配色板。主要参考人物的画法；羊皮纸底只是设定页的底板，正式画面可以放到房间/街道/野外。 |
 | `references/expected-room-scene.jpg` | **精细室内场景示例**：两个中世纪人物在石木结构屋子里，整间房画满细节——石砌墙面与灰缝、粗木天花梁、透视木地板、护墙板、编织地毯、带花纹挂毯、摆满瓶罐盘子的木架、铺桌布的餐桌（陶壶、玻璃杯、面包、奶酪、苹果）、木桶、面包篮、橡木柜、窗帘和普通木框玻璃窗。用来对照“背景要多细、房间里的普通窗户/杯子怎么画”，整幅画仍是普通哑光蛋彩插画，不是把整张画做成花窗。 |
+| `references/expected-world-props.jpg` | **世界元素样张（旗子 / 建筑 / 动物 / 平民）**：6 面旗与纹章（挂旗、杆旗、三角旗；塔 / 王冠 / 太阳 / 钥匙 / 菱形纹）、5 栋中世纪建筑（木筋房、茅草农舍、石塔、城门、集市厅）、6 只家禽家畜（母鸡、绿头鸭、鹅、奶牛、绵羊、猪）、5 个平民（农夫、农妇、工匠、商人、步行平民）。用来对照“这些配角元素也要和人物同画风、同精细度”：哑光平涂、深棕粗轮廓、棕色细线，不要玻璃感或反光。 |
 | `references/original-knight-detail.jpg` | 原版人物细节参考。**只看骑士的画法**：锁甲、大手掌、轮廓、脸、衣褶；不要学画面里的整幅花窗结构、铁条、铅条玻璃纹理和亮光。 |
 
 另外两张 `original-stained-glass-styleframe.jpg` / `original-stained-glass-poster.jpg` 是原玻璃窗风格存档，`references/REFERENCE-NOTES.md` 里明确写了哪些要忽略。
@@ -24,7 +27,7 @@
 
 ## 给另一个 AI 的一键启动语（可直接复制）
 
-> 请先读 `style-kit/medieval-figures/STYLE.md` 和 `PROMPTS.md`，再看 `references/expected-model-sheet.jpg`（人物画法）、`references/expected-room-scene.jpg`（精细室内背景与普通玻璃道具示例）和 `references/REFERENCE-NOTES.md`。只保留其中世纪欧洲小人画法（修长7.5头身、大手小脚、深棕粗轮廓、平涂哑光宝石色、棕色细线衣褶/锁甲、杏仁眼重上睑、四套表情）。**不要**把整幅画做成彩色玻璃花窗、铅条拼板、镜中画或整面玻璃材质，也**不要**逆光、发光、光束、光斑、明暗扫动；但人物可以正常在房间/城堡/街道/野外活动，屋里画普通木框玻璃窗、桌上画玻璃杯等普通道具是可以的，按同样的哑光蛋彩平涂画成道具即可。**背景必须和人物一样精细完整**：墙面石缝、木梁、地板、护墙板、窗帘、挂毯、地毯、家具、架子、桌布餐具、小道具都要用同一套画法层层画出，不要只精画人物而把背景留成空白墙或模糊色块；背景整体比人物略灰、略低对比，不抢主体。然后按下面的选题出图 / 出片：……
+> 请先读 `style-kit/medieval-figures/STYLE.md` 和 `PROMPTS.md`，再看 `references/expected-model-sheet.jpg`（人物画法）、`references/expected-room-scene.jpg`（精细室内背景与普通玻璃道具示例）、`references/expected-world-props.jpg`（旗子 / 建筑 / 家禽家畜 / 平民样张）和 `references/REFERENCE-NOTES.md`。只保留其中世纪欧洲小人画法（修长7.5头身、大手小脚、深棕粗轮廓、平涂哑光宝石色、棕色细线衣褶/锁甲、杏仁眼重上睑、四套表情）。**不要**把整幅画做成彩色玻璃花窗、铅条拼板、镜中画或整面玻璃材质，也**不要**逆光、发光、光束、光斑、明暗扫动；但人物可以正常在房间/城堡/街道/野外活动，屋里画普通木框玻璃窗、桌上画玻璃杯等普通道具是可以的，按同样的哑光蛋彩平涂画成道具即可。**背景必须和人物一样精细完整**：墙面石缝、木梁、地板、护墙板、窗帘、挂毯、地毯、家具、架子、桌布餐具、小道具都要用同一套画法层层画出，不要只精画人物而把背景留成空白墙或模糊色块；背景整体比人物略灰、略低对比，不抢主体。**旗子、中世纪建筑、鸡鸭鹅牛羊猪等家禽家畜、穿粗布衣的平民农夫农妇**也要按 `expected-world-props.jpg` 的同一套画法来画：哑光平涂、深棕粗轮廓、棕色细线，不要玻璃感、不要反光、不要现代建筑或现代服装。然后按下面的选题出图 / 出片：……
 
 ---
 
@@ -40,16 +43,22 @@ style-kit/medieval-figures/
 ├── references/
 │   ├── expected-model-sheet.jpg              ← 本地新渲染的人物设定页样张
 │   ├── expected-room-scene.jpg               ← 本地新渲染的精细室内场景样张
+│   ├── expected-world-props.jpg              ← 本地新渲染的世界元素样张（旗子/建筑/动物/平民）
 │   ├── original-knight-detail.jpg            ← 原版骑士特写（只学画法）
 │   ├── original-stained-glass-styleframe.jpg ← 原版花窗剧照（仅存档）
 │   ├── original-stained-glass-poster.jpg     ← 原版暗厅+花窗海报（反面提醒：不要学）
 │   └── REFERENCE-NOTES.md                    ← 每张图看什么、忽略什么
-├── starter/                  ← 可直接运行的 Canvas2D 哑光渲染 starter（模型设定页 + 精细室内场景）
+├── starter/                  ← 可直接运行的 Canvas2D 哑光渲染 starter（人物设定页 + 精细室内场景 + 世界元素样张）
 │   ├── index.html
-│   ├── main.js               ← 默认渲染 6 姿势 + 4 表情 + 色板；加 ?view=room 渲染精细室内场景
+│   ├── main.js               ← 默认渲染 6 姿势 + 4 表情 + 色板；?view=room 精细室内场景；?view=world 世界元素样张
 │   ├── room.js               ← 精细中世纪室内场景：石墙/木梁/地板/地毯/挂毯/窗帘/窗户/壁架/餐桌/木桶/柜子
+│   ├── world.js              ← 世界元素统一入口：导出 drawBanner / drawEmblem / drawBuilding / drawAnimal / drawCommoner
+│   ├── banners.js            ← 旗子与纹章：挂旗、杆旗、三角旗 + 平涂纹章（塔/太阳/王冠/钥匙/菱形）
+│   ├── buildings.js          ← 中世纪建筑：木筋房、茅草农舍、石塔、城门、集市厅
+│   ├── animals.js            ← 家禽家畜：鸡、鸭、鹅、牛、羊、猪（可 variant / flip）
+│   ├── commoners.js          ← 平民：农夫、农妇、工匠、商人、步行平民（同 7.5 头身骨架，换装与工具）
 │   ├── medieval-core.js      ← 哑光蛋彩 Pass（从 glass.js 改造）
-│   ├── knight.js / dragon.js ← 原版刚性纸偶骨架（只换了 import）
+│   ├── knight.js / dragon.js ← 原版刚性纸偶骨架（只换了 import；knight.js 额外导出 faceGrisaille 供平民复用）
 │   └── CREDITS.md
 └── lemo-library/             ← 从 Lemo-Opuscar 精简出来的出片工具链（含 core/、plugin/、stained-glass 参考、许可证）
     └── styles/medieval-figures/  ← 把上面的规范与 starter 复制进来，方便 lemo 命令直接调用
@@ -62,7 +71,7 @@ style-kit/medieval-figures/
 ### 用法 A：直接生图（最简单，推荐先试）
 
 1. 读 `STYLE.md` + `PROMPTS.md`。
-2. 把 `references/expected-model-sheet.jpg` 作为**人物画法**参考图传给生图模型（有图生图 / reference 能力时）；需要室内场景感觉时可同时看 `expected-room-scene.jpg`。
+2. 把 `references/expected-model-sheet.jpg` 作为**人物画法**参考图传给生图模型（有图生图 / reference 能力时）；需要室内场景感觉时可同时看 `expected-room-scene.jpg`；要画旗子、中世纪建筑、家禽家畜或平民时，再加 `expected-world-props.jpg` 作为这些世界元素的画风参考。
 3. 用 `PROMPTS.md` 第 1 节（英文）或第 2 节（中文）模板，把 `{{人物、动作、情绪}}` 和 `{{场景}}` 换掉。故事场景要写成一间/一片**细节完整**的中世纪环境（建筑、墙面地面、家具、软装、餐具、小道具都点到），并把模板里的“背景（必须精细完整）”整段保留；如果要画普通窗户/杯子，直接在场景里写清楚。只有人物设定页、单人肖像或纹章卡才用纯羊皮纸底。
 4. 把第 3 节的负面词整段带上；**如果场景里确实需要普通窗户或玻璃杯**，改用“室内场景版”负面词（避免把 `window/glass` 这种单独词放进负面词，把正常道具也删掉）。
 5. 按 `PROMPTS.md` 第 7 节和 `STYLE.md` 第 9 节验收：
@@ -96,9 +105,34 @@ node core/render/still.mjs styles/medieval-figures/demo 0
 # 渲染室内场景示例（精细石木房间：两个人物 + 普通木框玻璃窗 + 满屋家具器物）：
 node core/render/still.mjs styles/medieval-figures/demo 0 --q "view=room" --out styles/medieval-figures/demo/stills-room --prefix room_
 
+# 渲染世界元素样张（旗子 / 建筑 / 家禽家畜 / 平民）：
+node core/render/still.mjs styles/medieval-figures/demo 0 --q "view=world" --out styles/medieval-figures/demo/stills-world --prefix world_
+
 # 渲染成短视频（静态样张 3 秒）：
 node core/render/video.mjs styles/medieval-figures/demo --fps 24 --workers 2
 ```
+
+**世界元素模块速查（`starter/world.js`）**：
+
+| 函数 | 说明 |
+| --- | --- |
+| `drawBanner(g, x, y, w, h, opts)` | 旗子。`(x, y)` 为布面左上角；`style: 'hanging' \| 'pole' \| 'pennant'`；`pattern: 'lozenge' \| 'bars' \| 'chevron' \| 'split' \| 'roundels'`；`emblem: 'tower' \| 'sun' \| 'crown' \| 'key' \| 'lozenge'`；可覆盖 `base / second / trim / emblemColor`，可选 `emblemRoundel`。布面 + 木杆 + 流苏 + 平涂纹章，无玻璃反光。 |
+| `drawEmblem(g, type, cx, cy, r, opts)` | 单独画一个平涂纹章（塔 / 太阳 / 王冠 / 钥匙 / 菱形），可放在盾牌、旗帜、章节卡上。世俗纹样，无十字/圣像。 |
+| `drawBuilding(g, kind, cx, groundY, scale, opts)` | 中世纪建筑。`kind: 'timberHouse' \| 'cottage' \| 'stoneTower' \| 'townGate' \| 'marketHall'`；`(cx, groundY)` 为底部中心；`opts.flip / opts.seed`。`townGate` 的土路会向地面线以下延伸约 38 局部单位，摆放时基线比其他建筑略高。 |
+| `drawAnimal(g, kind, cx, groundY, scale, opts)` | 家禽家畜，默认朝右，`opts.flip: true` 镜像。`kind: 'chicken' \| 'duck' \| 'goose' \| 'cow' \| 'sheep' \| 'pig'`；`opts.variant`：鸡 `'hen' \| 'rooster'`、鸭 `'duck' \| 'drake'`、羊 `'cream' \| 'dark'`、猪 `'pink' \| 'spotted'`。 |
+| `drawCommoner(g, cx, groundY, scale, opts)` | 平民纸偶。`role: 'peasant' \| 'farmer' \| 'housewife' \| 'artisan' \| 'merchant'`；`pose: 'stand' \| 'walkA' \| 'walkB' \| 'carry' \| 'work' \| 'kneel'`；`hat: 'hood' \| 'straw' \| 'scarf' \| 'cap' \| 'feather'`；`tool: 'pitchfork' \| 'hoe' \| 'staff' \| 'mallet' \| 'basket' \| 'jug' \| 'none'`；支持 `flip`、`face` 和颜色覆盖。像素坐标接口，内部自行建 `Pass` 和矩阵；`scale=1` 约 370–400 px 高（含帽），样张用 `0.50–0.51`。 |
+
+```js
+import { drawBanner, drawBuilding, drawAnimal, drawCommoner } from './world.js';
+
+// g 为 CanvasRenderingContext2D；坐标单位均为像素
+drawBanner(g, 120, 210, 190, 190, { style: 'pole', pattern: 'split', emblem: 'sun', base: '#2f7f36', second: '#dc9a22' });
+drawBuilding(g, 'townGate', 960, 760, 0.90, { flip: false });
+drawAnimal(g, 'sheep', 620, 1000, 0.85, { variant: 'cream', flip: false });
+drawCommoner(g, 1100, 1000, 0.51, { role: 'farmer', pose: 'stand', face: 'resolute' });
+```
+
+`knight.js` 额外导出 `fk`、`EXPR`、`faceGrisaille`，`commoners.js` 就是靠它们复用同一套脸部和骨骼比例；新加村民/职业时照 `commoners.js` 的 `PRESETS` 结构加一份换装预设即可。
 
 **改造成自己的片子**：
 

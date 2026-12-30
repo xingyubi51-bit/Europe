@@ -67,7 +67,7 @@ export const EXPR = {
   wonder: { bi: -3.4, bo: -2.6, bh: -3, lid: 1.2, px: .4, py: .3, mouth: 'open' },
   gentle: { bi: -2.6, bo: 1.2, bh: -.2, lid: .5, px: .2, py: 1.3, mouth: 'soft' },
 };
-function faceGrisaille(g, e) {
+export function faceGrisaille(g, e) {
   // soft mat along the back of the face and under the jaw (modelling)
   const gr = g.createLinearGradient(-2, 0, 22, 0); gr.addColorStop(0, 'rgba(80,44,22,.42)'); gr.addColorStop(1, 'rgba(80,44,22,0)'); g.fillStyle = gr; g.fillRect(-4, -60, 30, 60);
   g.fillStyle = 'rgba(80,44,22,.25)'; g.fill(ellipse(20, -6, 12, 4.5)); g.fill(ellipse(14, -46, 10, 5));

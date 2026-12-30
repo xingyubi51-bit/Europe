@@ -44,8 +44,22 @@ A custom style derived from Lemo-Opuscar's `stained-glass` (commit `439b98a`, 20
   - `solder()` is a small dark umber dot, not a metallic solder blob.
 - `knight.js`, `dragon.js`: verbatim geometry and FK code from the original demo except the import path now points to `medieval-core.js`.
 - `room.js`: new detailed sample interior painted in the matte tempera language — stone-block back wall, timber ceiling, perspective plank floor, wainscot, patterned rug, ordinary wooden-framed window with flat panes and red curtains, millefleurs tapestry, heraldic wall shield, dresser shelves with crockery/bottles, table with cloth/jug/glass goblet/bread/cheese/apples/unlit candlestick, barrel, bread basket, carved oak cupboard and two figures. It is the background-detail benchmark and proves ordinary glass props are allowed inside the room.
-- `main.js`: model sheet layout on warm parchment, plus the detailed painted room scene (`?view=room`). Both are technical style samples, not copies of the original film's compositions. The room sample demonstrates that ordinary glass objects inside a scene are allowed — what is banned is the whole image being a glass window/mirror panel — and that backgrounds must be painted in full detail, not left blank.
+- `main.js`: model sheet layout on warm parchment, the detailed painted room scene (`?view=room`) and the world-element sheet (`?view=world`). All are technical style samples, not copies of the original film's compositions. The room sample demonstrates that ordinary glass objects inside a scene are allowed — what is banned is the whole image being a glass window/mirror panel — and that backgrounds must be painted in full detail, not left blank.
 - `references/expected-room-scene.jpg`: locally rendered still of the `room.js` sample (1920×1080) used as the background-detail / ordinary-glass-prop reference.
+
+## World-element kit added
+
+The starter now also ships reusable world elements in the same matte tempera / dark-umber contour / brown grisaille language, so later storyboards can pull flags, medieval buildings, farm animals and ordinary folk without switching style.
+
+- `starter/world.js`: single entry point re-exporting `drawBanner`, `drawEmblem`, `drawBuilding`, `drawAnimal`, `drawCommoner`, `COMMONER_ROLES`, `COMMONER_POSE`.
+- `starter/banners.js`: `drawBanner(g, x, y, w, h, opts)` — hanging banners (`style: 'hanging'`), pole flags (`'pole'`) and triangular pennants (`'pennant'`), with wooden rods/finials, cord loops, fringe tassels, static fold modelling, woven-thread texture and flat secular heraldic charges (`tower / sun / crown / key / lozenge`) and patterns (`lozenge / bars / chevron / split / roundels`). `drawEmblem` paints a standalone charge. No glass, metal sheen or glow.
+- `starter/buildings.js`: `drawBuilding(g, kind, cx, groundY, scale, opts)` — `timberHouse`, `cottage`, `stoneTower`, `townGate`, `marketHall`, built from masonry courses, plaster, oak beams, plank doors, shuttered windows, tile/thatch roofs, chimneys, shields/flags and grass tufts. `townGate` paints a dirt road extending ~38 local units below its baseline.
+- `starter/animals.js`: `drawAnimal(g, kind, cx, groundY, scale, opts)` — `chicken` (`hen / rooster`), `duck` (`duck / drake`), `goose`, `cow`, `sheep` (`cream / dark`), `pig` (`pink / spotted`); side profile, `opts.flip` mirrors; brown grisaille feathers, wool curls, hide patches and bristles.
+- `starter/commoners.js`: `drawCommoner(g, cx, groundY, scale, opts)` — roles `peasant / farmer / housewife / artisan / merchant`; poses `stand / walkA / walkB / carry / work / kneel`; hats `hood / straw / scarf / cap / feather`; tools `pitchfork / hoe / staff / mallet / basket / jug / none`. Reuses `fk`, `EXPR` and the newly exported `faceGrisaille` from `knight.js`, so commoners share the same 7.5-head skeleton and face grammar as the knights. Pixel-coordinate API; `scale = 1` is about 370–400 px tall including headwear.
+- `starter/knight.js`: no drawing change; `faceGrisaille` is now exported so the commoner rig can reuse the same almond-eye / heavy-lid face painting. `main.js` adds `drawWorldSheet()` behind `?view=world`.
+- `references/expected-world-props.jpg`: locally rendered 1920×1080 world sheet (6 banners, 5 buildings, 6 animals, 5 commoners) — the visual reference for these elements. Render with:
+  `node core/render/still.mjs ../starter 0 --q "view=world" --out ../references --prefix world_` (from `lemo-library/`).
+- Documentation marks: `STYLE.md` §2 & §10, `PROMPTS.md` §4b, `README.md`, `references/REFERENCE-NOTES.md`, `lemo-library/styles/medieval-figures/DEMO.md` and `style.json` all updated to point at these modules and the reference sheet.
 
 ## Attribution & licences
 

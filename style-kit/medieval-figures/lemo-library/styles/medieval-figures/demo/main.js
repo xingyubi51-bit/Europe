@@ -3,6 +3,7 @@
 import { Pass, COL, CONTOUR, INK, smooth } from './medieval-core.js';
 import { drawKnight, POSE } from './knight.js';
 import { drawRoom } from './room.js';
+import { drawBanner, drawBuilding, drawAnimal, drawCommoner } from './world.js';
 
 const W = 1920, H = 1080;
 const cv = document.getElementById('stage');
@@ -139,6 +140,73 @@ function drawModelSheet() {
   });
 }
 
+function drawWorldSheet() {
+  paintPaper();
+  // header
+  text('MEDIEVAL WORLD', 88, 109, { size: 46, weight: 700, spacing: '3px', color: '#35200f' });
+  text('MATTE TEMPERA  ·  BANNERS  ·  BUILDINGS  ·  FARM ANIMALS  ·  COMMONERS', 91, 148, { size: 18, style: 'italic', spacing: '.8px', color: 'rgba(64,38,18,.78)' });
+  text('中世纪世界元素 · 旗子 / 建筑 / 动物 / 平民', 1826, 101, { size: 25, weight: 600, align: 'right', color: '#3c2514', font: '"Microsoft YaHei", "Noto Sans SC", sans-serif' });
+  text('风格样张 · 1920 × 1080', 1826, 141, { size: 17, align: 'right', color: 'rgba(60,37,20,.72)', font: '"Microsoft YaHei", "Noto Sans SC", sans-serif' });
+
+  // ---------------- BANNERS ----------------
+  section('BANNERS · 旗子', 88, 190);
+  const flags = [
+    { x: 100, y: 214, w: 150, h: 124, o: { style: 'hanging', base: COL.ruby, trim: COL.gold, second: COL.cobalt, pattern: 'lozenge', emblem: 'tower', emblemRoundel: true, roundel: COL.cobalt, seed: 101 }, label: 'hanging · tower' },
+    { x: 390, y: 210, w: 142, h: 128, o: { style: 'hanging', base: COL.cobalt, trim: COL.gold, second: COL.ruby, pattern: 'roundels', emblem: 'crown', seed: 102 }, label: 'hanging · crown' },
+    { x: 680, y: 208, w: 136, h: 104, o: { style: 'pole', base: '#37783f', trim: COL.gold, second: '#d8c8a4', pattern: 'bars', emblem: 'sun', seed: 103 }, label: 'pole flag · sun' },
+    { x: 970, y: 224, w: 178, h: 78, o: { style: 'pennant', base: COL.ruby, trim: COL.gold, second: '#d9a33a', pattern: 'bars', emblem: 'sun', seed: 104 }, label: 'pennant' },
+    { x: 1260, y: 208, w: 146, h: 116, o: { style: 'pole', base: COL.purple, trim: COL.gold, second: COL.ruby, pattern: 'split', emblem: 'key', seed: 105 }, label: 'pole flag · key' },
+    { x: 1580, y: 214, w: 138, h: 120, o: { style: 'hanging', base: '#4f7a35', trim: '#d9cca9', second: COL.ruby, pattern: 'chevron', emblem: 'tower', emblemColor: COL.gold, seed: 106 }, label: 'hanging · chevron' },
+  ];
+  flags.forEach(f => {
+    drawBanner(ctx, f.x, f.y, f.w, f.h, f.o);
+    text(f.label, f.x + f.w / 2, 394, { size: 14.5, style: 'italic', align: 'center', color: 'rgba(55,33,17,.82)' });
+  });
+
+  // ---------------- BUILDINGS ----------------
+  section('BUILDINGS · 中世纪建筑', 88, 426);
+  const buildings = [
+    ['timberHouse', 307, 716, 0.82, '木筋房 · timber house'],
+    ['cottage', 627, 716, 0.85, '茅草农舍 · cottage'],
+    ['stoneTower', 908, 716, 0.72, '石塔 · stone tower'],
+    ['townGate', 1232, 686, 0.78, '城门 · town gate'],
+    ['marketHall', 1603, 716, 0.68, '集市厅 · market hall'],
+  ];
+  buildings.forEach(([kind, x, by, sc, label], i) => {
+    drawBuilding(ctx, kind, x, by, sc, { seed: 300 + i * 17 });
+    text(label, x, 752, { size: 15.5, style: 'italic', align: 'center', color: 'rgba(55,33,17,.84)' });
+  });
+
+  // ---------------- ANIMALS ----------------
+  section('ANIMALS · 家禽家畜', 88, 786);
+  const animals = [
+    ['chicken', 140, 1002, 1.00, { variant: 'hen' }, '母鸡 hen'],
+    ['duck', 290, 1002, 0.95, { variant: 'drake' }, '绿头鸭 drake'],
+    ['goose', 450, 1002, 0.88, {}, '鹅 goose'],
+    ['cow', 617, 1002, 0.74, {}, '奶牛 cow'],
+    ['sheep', 775, 1002, 0.84, {}, '绵羊 sheep'],
+    ['pig', 910, 1002, 0.72, {}, '猪 pig'],
+  ];
+  animals.forEach(([kind, x, by, sc, o, label], i) => {
+    drawAnimal(ctx, kind, x, by, sc, { seed: 700 + i * 11, ...o });
+    text(label, x, 1034, { size: 14.5, style: 'italic', align: 'center', color: 'rgba(55,33,17,.84)' });
+  });
+
+  // ---------------- COMMONERS ----------------
+  section('COMMONERS · 平民', 1040, 786);
+  const people = [
+    [1100, 0.51, { role: 'farmer', pose: 'stand', face: 'resolute' }, '农夫 farmer'],
+    [1265, 0.51, { role: 'housewife', pose: 'stand', face: 'gentle' }, '农妇 housewife'],
+    [1430, 0.51, { role: 'artisan', pose: 'stand', face: 'resolute' }, '工匠 artisan'],
+    [1600, 0.51, { role: 'merchant', pose: 'stand', face: 'resolute' }, '商人 merchant'],
+    [1760, 0.50, { role: 'peasant', pose: 'walkA', face: 'wonder', tool: 'staff' }, '平民 peasant'],
+  ];
+  people.forEach(([x, sc, o, label], i) => {
+    drawCommoner(ctx, x, 1002, sc, { id: 900 + i * 40, ...o });
+    text(label, x, 1034, { size: 14.5, style: 'italic', align: 'center', color: 'rgba(55,33,17,.84)' });
+  });
+}
+
 window.DUR = 3;
 const VIEW = new URLSearchParams(location.search).get('view') || 'sheet';
 await document.fonts.ready;
@@ -146,6 +214,8 @@ window.render = () => {
   if (VIEW === 'room') {
     const P = new Pass(ctx);
     drawRoom(ctx, P, W, H, drawKnight, POSE);
+  } else if (VIEW === 'world') {
+    drawWorldSheet();
   } else {
     drawModelSheet();
   }

@@ -2,7 +2,7 @@
 
 Use these prompts with any image generator (or hand them to a human illustrator). `STYLE.md` is the full rulebook; these are ready-to-paste prompts distilled from it.
 
-**First attach `references/expected-model-sheet.jpg` as a figure-style reference** if your generator supports image references. It shows the target figure grammar; its plain parchment ground is just a convenient model-sheet ground — your actual picture may take place in a painted room, hall, street or landscape. **Also attach `references/expected-room-scene.jpg` as the background-detail and ordinary-glass-prop reference when you need a narrative scene**: it shows how detailed a medieval interior should be and how an ordinary wooden-framed glass window and glass goblet are painted as matte props. Attach `references/original-knight-detail.jpg` only as secondary figure detail if needed — and keep the ban list strong, because that crop contains lead, a window panel and light streaks.
+**First attach `references/expected-model-sheet.jpg` as a figure-style reference** if your generator supports image references. It shows the target figure grammar; its plain parchment ground is just a convenient model-sheet ground — your actual picture may take place in a painted room, hall, street or landscape. **Also attach `references/expected-room-scene.jpg` as the background-detail and ordinary-glass-prop reference when you need a narrative scene**: it shows how detailed a medieval interior should be and how an ordinary wooden-framed glass window and glass goblet are painted as matte props. **For flags, medieval buildings, farm animals or commoners, attach `references/expected-world-props.jpg` as the world-element style reference**: it shows the same matte tempera / umber contour / brown grisaille treatment for banners, houses, towers, gates, chickens, ducks, geese, cows, sheep, pigs and ordinary townsfolk. Attach `references/original-knight-detail.jpg` only as secondary figure detail if needed — and keep the ban list strong, because that crop contains lead, a window panel and light streaks.
 
 **Key distinction**: the style bans *the whole picture being a stained-glass window / leaded panel / mirror scene*, and bans transmitted-light effects. It does **not** ban ordinary glass objects inside a normal scene: a window with glass panes in a room, a glass goblet on a table, a bottle or a small mirror on the wall are all fine when painted as ordinary opaque props in the same matte tempera language. **Backgrounds must be fully painted and detailed** — architecture, surfaces, furniture, hangings and small props — not an empty wall, blank backdrop or blurred gradient; keep background colours slightly quieter than the figures so the little people still read first.
 
@@ -74,9 +74,45 @@ ROW 3 — twelve small flat painted colour swatches with hand-lettered labels in
 Opaque matte tempera on vellum, flat jewel fills, thick warm dark-umber contour with round joins, brown grisaille folds and mail arcs, almond eyes with heavy upper lid, brow flowing into the nose. The sheet is a plain character reference — NOT a stained-glass window or leaded panel; no lead lattice across the page, no glow or light effects, no gradients, no 3D.
 ```
 
+## 4b. World elements — banners, buildings, farm animals, commoners
+
+Use these when a prompt needs a flag, a medieval building, farmyard animals or ordinary townsfolk. Everything stays in the same matte tempera grammar; attach `references/expected-world-props.jpg` as reference when possible.
+
+**English snippets (append to the Universal English prompt's STYLE / BACKGROUND / SCENE as needed):**
+
+```
+BANNERS & HERALDRY: hand-painted medieval cloth banners — opaque matte tempera on cloth, warm dark-umber contour, static painted fold lines and a fine woven-thread texture in brown grisaille. Hanging banners from a wooden rod with cord loops and fringe tassels, flags on wooden poles, long triangular pennants. Simple flat secular heraldic charges in opaque paint: a stone tower, a rayed sun, a simple crown, a key or a lozenge; simple flat fields of lozenges, horizontal bars, chevrons, split two-colour fields or roundels. Matte cloth, NOT glass, NOT translucent silk, no sheen, no glint, no lead, no light.
+
+MEDIEVAL BUILDINGS: timber-framed town house with plaster infill and oak braces, thatched cottage, crenellated stone tower with a small flat roof flag, twin-towered town gate with an arched gate and raised portcullis, open-arched market hall with a timber upper storey and clock turret. Individually painted stone blocks and mortar joints, plaster patches, oak beams, plank doors with iron bands, shuttered windows, clay tiles or straw thatch, chimneys, ivy and grass tufts — all in the same flat matte tempera fills, warm dark-umber contour and brown grisaille, slightly quieter than the foreground figures. No modern materials, no 3D rendering, no glow.
+
+FARMYARD ANIMALS: medieval farm animals drawn as flat painted cut-outs with the same warm dark-umber contour and flat matte tempera fills as the people — a hen or rooster (russet feathers with brown grisaille feather strokes), a duck or green-headed drake, a white goose, a brown-patched cow, a cream-wool sheep with small brown curl rings for fleece, a plain or spotted pig with a few bristle strokes. Simple side profile, small dark painted eye, static matte shading only, no fluffy realism, no 3D fur.
+
+COMMONERS: ordinary medieval townsfolk painted with the same elongated ~7.5-head figure grammar, oversized hands, small feet, almond eyes, heavy upper lids and brown grisaille faces as the nobles — but dressed in worn period wool and linen: hoods, broad woven straw hats, linen wimples and headscarves, soft caps with a feather, earth-toned tunics and kirtles, aprons, belts and pouches, hose, leather shoes; a richer merchant in a murrey cloak with gold trim. Tools and props: pitchfork, hoe, staff, mallet, basket, jug. Earthy muted palette (olive, russet, umber, dull blue, muted green) with jewel tones only as small trims. No modern clothing, no glasses, no sneakers.
+```
+
+**中文片段（可直接接在第 2 节中文提示词的“内容/场景”位置）：**
+
+```
+旗子与纹章：手绘的中世纪布面旗帜——哑光蛋彩平涂，深棕粗轮廓，用棕色细线画出静态的布褶、木杆纹理和织物经纬；包括木杆挂旗（带绳索和流苏）、木杆旗和长三角旗。纹章只用简单平涂的世俗图案：石塔、太阳、王冠、钥匙或菱形；旗面底纹只用菱形格、横条、人字纹、双色对分或圆点。是哑光布面，不是玻璃，不是半透明丝绸，不要反光、不要高光、不要铅条、不要发光。
+
+中世纪建筑：木筋灰泥的市民房、茅草顶农舍、带垛口和小三角旗的石塔、双圆塔拱门带吊闸的城门、下层石拱柱廊上层木构并带钟楼的集市厅。一块块石头与灰缝、灰泥斑驳、橡木梁柱、铁箍木板门、带木百叶的窗、土红瓦或茅草屋顶、烟囱、藤蔓和草丛都要用同一套哑光蛋彩平涂、深棕粗轮廓和棕色细线画细；整体比前景人物略灰、略低对比。不要现代材料、不要3D渲染、不要发光。
+
+家禽家畜：像平面剪纸一样画出的中世纪农场动物，和人物同一种深棕粗轮廓与哑光蛋彩平涂——母鸡/公鸡（赤褐羽毛配棕色细线羽纹）、鸭子或绿头鸭、白鹅、带棕色斑块的奶牛、奶油色绵羊（用棕色小卷圈画羊毛）、粉猪或花猪（加几笔鬃毛）。简单侧面造型、小黑眼、静态哑光笔触；不要毛茸茸的写实感、不要3D毛发。
+
+平民：和贵族同一种修长7.5头身、大手小脚、杏仁眼、重上眼睑和棕色细线脸的中世纪普通人，但穿粗旧的羊毛亚麻衣服：兜帽、宽檐编织草帽、亚麻头巾或围巾、插羽毛的软帽、土色调的束腰外衣和长裙、围裙、腰带和钱袋、长袜、皮鞋；富商可穿紫红斗篷配金边。工具道具：草叉、锄头、木杖、木槌、篮子、陶壶。整体用偏土、偏灰的配色（橄榄绿、赭褐、暗蓝、灰绿），宝石色只做小面积镶边。不要现代服装、不要眼镜、不要运动鞋。
+```
+
+**World-element negatives (add to the General negative when relevant):**
+
+```
+glass banner, translucent flag, glowing banner, metallic sheen on cloth, leaded glass emblem, modern building, glass skyscraper, neon sign, modern clothes, zipper, sneakers, glasses, photorealistic animal, 3D fur, chibi animal, cute anime eyes, plastic toy, HDR, lens flare
+```
+
+中文补充负面词：`玻璃旗子、半透明旗帜、发光旗帜、布面金属反光、铅条玻璃纹章、现代建筑、玻璃幕墙、霓虹招牌、现代服装、拉链、运动鞋、眼镜、写实照片动物、3D毛发、萌系大眼动物、塑料玩具感、HDR、镜头光晕`
+
 ## 5. If the generator allows image-to-image / reference
 
-1. Reference images: `references/expected-model-sheet.jpg` (primary **figure** style) and, for narrative scenes, `references/expected-room-scene.jpg` (background density, layering, palette hierarchy and ordinary glass props). If the model copies the parchment background too literally when you asked for a room, lower reference weight or state explicitly “same figure drawing style and palette, but the background is the detailed room described below”.
+1. Reference images: `references/expected-model-sheet.jpg` (primary **figure** style), `references/expected-room-scene.jpg` (background density, layering, palette hierarchy and ordinary glass props) and, when flags, buildings, farm animals or commoners appear, `references/expected-world-props.jpg` (world-element style and detail level). If the model copies the parchment background too literally when you asked for a room, lower reference weight or state explicitly “same figure drawing style and palette, but the background is the detailed room described below”.
 2. Ask for **one figure or 2–3 figures on plain parchment** first to check the figure grammar, then try a room/scene variation using the same reference and the full background paragraph.
 3. For multiple beats with the same character, reuse the first accepted image as a character reference and only change the pose/action line in the prompt. Expect to generate 2–4 candidates per beat.
 4. Keep all frames 16:9 (1920×1080 or proportional) if they will be cut into a video; keep feet/silhouette inside frame with ~8 % margin; keep background detail consistent shot to shot (same room layout, furniture and palette).
@@ -108,4 +144,5 @@ Negative for video: `morphing, smooth skeletal animation, facial morph, 3D turn,
 - [ ] Are the eyes almond-shaped with heavy upper lids (not big round anime eyes)? Is the body elongated with big hands and small feet?
 - [ ] Is the setting a normal matte painted surface — plain parchment (cards/model sheets only) or a **fully detailed** painted room/street/landscape — evenly lit, with ordinary glass props drawn opaque?
 - [ ] **Background detail check**: does the scene have a complete painted environment — layered architecture, floor/wall textures, furniture, cloth/tapestry/rug, tableware and small props — rather than an empty wall, flat colour block or blurred backdrop? Are background details slightly quieter than the jewel-coloured figures?
+- [ ] **World-element check**: are flags painted matte cloth with wooden rods, flat patterns and simple secular charges — no glass, sheen or translucency? Are buildings full matte cut-outs with masonry, timber, plaster, roof texture and doors/windows? Do farm animals share the same umber contour and flat fills (no photoreal fur or anime eyes)? Do commoners match the elongated 7.5-head grammar and wear period wool/linen with the right tools, rather than modern clothes?
 - [ ] Does the costume read as 12th–13th c. medieval Europe, secular (no halo/cross)?

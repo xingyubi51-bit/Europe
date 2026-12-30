@@ -1,6 +1,6 @@
 # Medieval Figures — Demo note
 
-This style folder ships a **model sheet** and a **detailed room-scene sample** (`demo/index.html`) rather than a narrative demo film. Both are technical style samples rendered with the matte Canvas 2D engine (`demo/main.js`, `demo/room.js`, `demo/medieval-core.js`) using the rigid cut-out knight rig (`demo/knight.js`) adapted from Lemo-Opuscar's Stained Glass demo.
+This style folder ships a **model sheet**, a **detailed room-scene sample** and a **world-element sheet** (`demo/index.html`) rather than a narrative demo film. All are technical style samples rendered with the matte Canvas 2D engine (`demo/main.js`, `demo/room.js`, `demo/world.js`, `demo/medieval-core.js`) using the rigid cut-out knight rig (`demo/knight.js`) adapted from Lemo-Opuscar's Stained Glass demo.
 
 Read `STYLE.md` first. The model sheet demonstrates:
 
@@ -17,11 +17,20 @@ The room scene (`?view=room`) demonstrates the required background density and o
 - a glass goblet on the table drawn as an opaque grey-blue prop with pale brush strokes;
 - two figures staged in front of the detailed room.
 
-Render both from the `lemo-library` root:
+The world-element sheet (`?view=world`) demonstrates the reusable world kit (`demo/world.js`, `demo/banners.js`, `demo/buildings.js`, `demo/animals.js`, `demo/commoners.js`):
+
+- 6 cloth banners and heraldic charges — hanging banners, pole flags and a triangular pennant, with tower / crown / sun / key / lozenge charges and lozenge, bars, chevron, split and roundel fields;
+- 5 medieval buildings — timber-framed house, thatched cottage, crenellated stone tower, twin-towered town gate and open-arched market hall;
+- 6 farmyard animals — hen, green-headed drake, goose, cow, sheep and pig (all with `variant` and `flip` options);
+- 5 commoners — farmer, housewife, artisan, merchant and walking peasant, sharing the knights' 7.5-head skeleton, almond eyes and brown grisaille faces;
+- all painted in the same flat matte tempera, warm dark-umber contour and brown grisaille as the figures — no glass sheen, glow or 3D.
+
+Render all three views from the `lemo-library` root:
 
 ```bash
 node core/render/still.mjs styles/medieval-figures/demo 0
 node core/render/still.mjs styles/medieval-figures/demo 0 --q "view=room" --out styles/medieval-figures/demo/stills-room --prefix room_
+node core/render/still.mjs styles/medieval-figures/demo 0 --q "view=world" --out styles/medieval-figures/demo/stills-world --prefix world_
 node core/render/video.mjs styles/medieval-figures/demo --fps 24 --workers 2
 ```
 

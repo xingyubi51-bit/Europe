@@ -50,7 +50,7 @@ If the user hasn't picked a style:
 This trimmed copy contains only TWO styles (styles/ is intentionally not the full 99-style library):
 
 - **传统工艺 Traditional Crafts**: 彩色玻璃窗 Stained Glass (stained-glass) — upstream reference source for the rig code; its window/glass/light demo is NOT used in the new style.
-- **传统工艺 Traditional Crafts**: 中世纪人物画 Medieval Figures (medieval-figures) — **the style to use**: its STYLE.md, CHANGES.md, style.json and demo/ (model sheet + detailed room scene `?view=room`) are in styles/medieval-figures/. Figures and backgrounds are both fully detailed in matte tempera; ordinary room window/goblet glass props are allowed, whole-image stained-glass/window/mirror styling and light effects are not.
+- **传统工艺 Traditional Crafts**: 中世纪人物画 Medieval Figures (medieval-figures) — **the style to use**: its STYLE.md, CHANGES.md, style.json and demo/ (model sheet + detailed room scene `?view=room` + world-element sheet `?view=world`: banners, buildings, farm animals, commoners) are in styles/medieval-figures/. Figures, backgrounds and world elements are all fully detailed in matte tempera; ordinary room window/goblet glass props are allowed, whole-image stained-glass/window/mirror styling and light effects are not.
 
 <!-- style-list:end -->
 
