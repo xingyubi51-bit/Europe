@@ -1,0 +1,23 @@
+{
+ "slug": "medieval-figures",
+ "num": "",
+ "en": "Medieval Figures",
+ "cn": "中世纪人物画",
+ "category_en": "Traditional Crafts",
+ "category_cn": "传统工艺",
+ "based_on": "stained-glass",
+ "borrows": [],
+ "library_version": "439b98a",
+ "created": "2026-12-30",
+ "film": "Medieval Figures — Model Sheet",
+ "film_cn": "中世纪人物画 · 风格样张",
+ "line": "Stiff little medieval figures painted in opaque jewel tempera, outlined in warm umber and modelled in brown grisaille — no glass, no window, no light effects.",
+ "line_cn": "不透明蛋彩画出的中世纪小人：深棕轮廓、棕色细线衣褶，没有玻璃、没有窗、没有光效。",
+ "uses": [
+  "Legends",
+  "Historical absurdities",
+  "Portraits"
+ ],
+ "frame_sec": 0,
+ "dur": 3
+}

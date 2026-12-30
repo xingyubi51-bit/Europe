@@ -18,6 +18,17 @@
 
 > 内容工具只依赖 Node.js（内置模块，无需 `npm install`），在仓库根目录运行即可。
 
+## 画风工具包（给另一个 AI 出图 / 做视频用）
+
+[`style-kit/medieval-figures/`](style-kit/medieval-figures/) 是从 Lemo-Opuscar 的彩色玻璃窗风格里只抽出「中世纪小人画法」后整理出的工具包：保留修长比例、深棕粗轮廓、平涂宝石色、棕色细线衣褶与锁甲、杏仁眼和四套表情；去掉玻璃、花窗、铅条、窗框、背光、光斑与光束。
+
+- 入口说明：[`style-kit/medieval-figures/README.md`](style-kit/medieval-figures/README.md)
+- 风格规范：[`STYLE.md`](style-kit/medieval-figures/STYLE.md)；生图 / 图生视频提示词：[`PROMPTS.md`](style-kit/medieval-figures/PROMPTS.md)
+- 参考图：[`references/expected-model-sheet.jpg`](style-kit/medieval-figures/references/expected-model-sheet.jpg)（目标效果）与 [`references/REFERENCE-NOTES.md`](style-kit/medieval-figures/references/REFERENCE-NOTES.md)（哪些原图元素要忽略）
+- 可直接运行的 Canvas2D 样张与骨架：[`starter/`](style-kit/medieval-figures/starter/)；精简出片运行时：[`lemo-library/`](style-kit/medieval-figures/lemo-library/)
+
+**给另一个 AI 的启动语**：请先读 `style-kit/medieval-figures/STYLE.md` 和 `PROMPTS.md`，再看 `references/expected-model-sheet.jpg` 和 `references/REFERENCE-NOTES.md`。只保留中世纪小人画法，不要任何玻璃、花窗、铅条、窗框、背光、光束、光斑、发光或明暗变化；然后按指定选题出图或出片。
+
 ## 仓库结构
 
 ```
@@ -43,6 +54,8 @@ Europe/
 │   ├── build.mjs                # 由 topics.json 重建 topics/、catalog.md、topics.csv
 │   ├── new-script.mjs           # 生成逐字稿骨架
 │   └── import-seed.mjs          # 从 vault-app 原始种子数据重新导出 topics.json
+├── style-kit/
+│   └── medieval-figures/        # 「中世纪人物画」画风工具包（规范/提示词/参考图/starter/lemo 精简运行时）
 └── vault-app/                   # 原始选题库应用（Next.js + Drizzle + PostgreSQL）
 ```
 
