@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: "Noto Serif SC", "Source Han Serif SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", serif;
+  }
+
+  body {
+    background-image:
+      radial-gradient(circle at 18% 12%, rgba(127, 29, 29, 0.14), transparent 36%),
+      radial-gradient(circle at 82% 24%, rgba(180, 83, 9, 0.08), transparent 34%),
+      linear-gradient(180deg, #08090c 0%, #0b0d12 50%, #07080a 100%);
+  }
+}
+
+.font-editorial {
+  font-family: "Noto Serif SC", "Songti SC", "Source Han Serif SC", Georgia, serif;
+}
+
+.font-ui {
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+}
+
+.dossier-prose p {
+  margin-bottom: 1.35em;
+  text-align: justify;
+  letter-spacing: 0.015em;
+}
