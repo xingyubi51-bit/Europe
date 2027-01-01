@@ -495,7 +495,7 @@ export default function ArchiveClient({
                   <span className="text-red-300 font-medium">
                     FILE-034、FILE-170、FILE-072
                   </span>{" "}
-                  三宗悬案，逐一扩写为超过一万纯汉字的层层剥茧长文。
+                  三宗悬案，逐一扩写为层层剥茧的万字长文。
                 </p>
               </div>
               <button
@@ -624,7 +624,7 @@ export default function ArchiveClient({
                 跳过顺序排在前面的古代传说，精选民俗恐怖、数字雨林惊悚与冷战谍报三类高张力实案。每一部均附带{" "}
                 <span className="text-amber-300">5–10秒开场钩子</span>、
                 <span className="text-zinc-200">七层抽丝剥茧叙事</span>与{" "}
-                <span className="text-red-300">一万一千字以上无注水全稿</span>。
+                <span className="text-red-300">不少于七千字无注水全稿</span>。
               </p>
             </div>
 

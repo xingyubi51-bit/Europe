@@ -7,6 +7,12 @@ const files = fs
   .readdirSync(dossierDir)
   .filter((f) => f.endsWith(".ts") && f !== "types.ts" && f !== "index.ts");
 
+// 新稿字数要求：7000–9000 纯汉字（约 30–36 分钟口播）。
+// 既有三篇长稿按旧标准写成，保留不改，仅对新稿强制上限。
+const MIN_CJK = 7000;
+const MAX_CJK = 9000;
+const LEGACY_LONG_FORM = new Set(["FILE-034", "FILE-072", "FILE-170"]);
+
 const bannedExact = ["而是", "并非", "而不是", "记账", "与其说", "不如说"];
 const bannedRegex = [
   /不是[^。\n！？]{0,40}，?而是/g,
@@ -43,9 +49,16 @@ for (const file of files) {
   console.log(
     `\n[${dossier.caseCode}] ${dossier.title}\n  Chapters: ${dossier.chapters.length} | Pure CJK: ${cjkCount} | Non-WS: ${nonWsCount}`
   );
-  if (cjkCount < 10000) {
-    console.error(`  FAIL: Pure CJK count ${cjkCount} < 10000`);
+  if (cjkCount < MIN_CJK) {
+    console.error(`  FAIL: Pure CJK count ${cjkCount} < ${MIN_CJK}`);
     allOk = false;
+  } else if (cjkCount > MAX_CJK) {
+    if (LEGACY_LONG_FORM.has(dossier.caseCode)) {
+      console.log(`  WARN: legacy long-form dossier has ${cjkCount} CJK chars (> ${MAX_CJK}); new dossiers must be ${MIN_CJK}–${MAX_CJK}`);
+    } else {
+      console.error(`  FAIL: Pure CJK count ${cjkCount} > ${MAX_CJK} (new dossiers must be ${MIN_CJK}–${MAX_CJK})`);
+      allOk = false;
+    }
   }
 
   for (const b of bannedExact) {
